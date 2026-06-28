@@ -1,0 +1,1760 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Happy Birthday Brenna 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+#loadingScreen{
+position:fixed;
+inset:0;
+background:linear-gradient(180deg,#080014,#1f0b3a,#4c1d95);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99999;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(180deg,#080014,#1f0b3a,#4c1d95);
+color:white;
+overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;z-index:-1}
+#progressBar{
+position:fixed;
+top:0;
+left:0;
+height:5px;
+width:0%;
+background:white;
+z-index:99999;
+transition:.5s;
+}
+.star{position:absolute;background:white;border-radius:50%;animation:twinkle 4s infinite}
+@keyframes twinkle{50%{opacity:.2}}
+
+.page{
+display:none;
+min-height:100dvh;
+padding:40px 20px;
+overflow-y:auto;
+opacity:0;
+transform:translateY(30px);
+}
+
+.page.active{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+animation:pageEnter .8s ease forwards;
+}
+
+.card{
+width:min(900px,95%);
+margin:20px auto;
+}
+
+@keyframes pageEnter{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.card{
+width:min(900px,95%);
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:24px;
+text-align:center;
+box-shadow:0 10px 40px rgba(0,0,0,.4);
+}
+
+.letter{
+animation:letterAppear 1.5s ease;
+text-shadow:
+0 0 5px rgba(255,255,255,.15);
+border-left:3px solid rgba(255,255,255,.3);
+padding-left:20px;
+max-height:65vh;
+overflow-y:auto;
+text-align:left;
+line-height:1.8;
+white-space:pre-line;
+font-family:'Great Vibes',cursive;
+line-height:2;
+font-size:1.5rem;
+padding-right:10px;
+}
+
+button{
+padding:12px 24px;
+border:none;
+border-radius:999px;
+cursor:pointer;
+font-weight:bold;
+margin:8px;
+transition:.3s;
+}
+
+button:hover{
+transform:translateY(-4px) scale(1.05);
+box-shadow:0 0 20px rgba(255,255,255,.4);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:12px;
+margin-top:15px;
+}
+
+.memory,
+.gift,
+.door{
+background:rgba(255,255,255,.08);
+padding:15px;
+border-radius:15px;
+cursor:pointer;
+transition:.3s;
+}
+
+.memory{
+animation:cardPop .8s ease;
+}
+
+@keyframes cardPop{
+from{
+opacity:0;
+transform:scale(.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.memory:hover,
+.gift:hover,
+.door:hover{
+transform:translateY(-8px);
+background:rgba(255,255,255,.15);
+}
+
+.hiddenHeart{
+position:absolute;
+font-size:2.2rem;
+cursor:pointer;
+user-select:none;
+transition:.3s;
+animation:
+spaceFloat 6s ease-in-out infinite,
+spinHeart 8s linear infinite;
+filter:drop-shadow(0 0 10px rgba(255,255,255,.6));
+z-index:5;
+}
+
+.hiddenHeart:hover{
+transform:scale(1.4);
+}
+
+@keyframes spaceFloat{
+
+0%{
+transform:translate(0px,0px);
+}
+
+25%{
+transform:translate(15px,-20px);
+}
+
+50%{
+transform:translate(-10px,-35px);
+}
+
+75%{
+transform:translate(-20px,10px);
+}
+
+100%{
+transform:translate(0px,0px);
+}
+
+}
+
+.floatingEmoji{
+position:fixed;
+font-size:2.5rem;
+pointer-events:none;
+opacity:.8;
+z-index:-1;
+animation:
+floatEmoji linear infinite,
+spinEmoji linear infinite;
+}
+
+@keyframes floatEmoji{
+
+0%{
+transform:translate(0px,110vh);
+}
+
+25%{
+transform:translate(40px,75vh);
+}
+
+50%{
+transform:translate(-30px,40vh);
+}
+
+75%{
+transform:translate(50px,10vh);
+}
+
+100%{
+transform:translate(-20px,-120px);
+}
+
+}
+
+
+@keyframes spinEmoji{
+
+from{
+rotate:0deg;
+}
+
+to{
+rotate:360deg;
+}
+
+
+}
+
+@keyframes spinHeart{
+
+from{
+rotate:0deg;
+}
+
+to{
+rotate:360deg;
+}
+
+}
+
+
+
+@keyframes floatHeart{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0px);}
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.88);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+.modal-content{
+background:#241242;
+padding:25px;
+border-radius:18px;
+width:min(650px,90%);
+text-align:center;
+}
+
+.big{font-size:5rem}
+#fireworks{position:fixed;inset:0;pointer-events:none}
+.fire{position:absolute;font-size:30px;animation:boom 1.5s forwards}
+@keyframes boom{
+from{opacity:1;transform:scale(.1)}
+to{opacity:0;transform:scale(4)}
+}
+
+.fadeIn{
+animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.typingCursor{
+display:inline-block;
+width:2px;
+height:1.2em;
+background:white;
+margin-left:4px;
+animation:blink .8s infinite;
+vertical-align:middle;
+}
+
+@keyframes blink{
+50%{
+opacity:0;
+}
+}
+
+@keyframes letterAppear{
+from{
+opacity:0;
+filter:blur(10px);
+}
+to{
+opacity:1;
+filter:blur(0);
+}
+}
+
+.secretReveal{
+animation:secretReveal 2s ease;
+}
+
+@keyframes secretReveal{
+from{
+opacity:0;
+transform:scale(.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.heroFloat{
+animation:heroFloat 4s ease-in-out infinite;
+}
+
+@keyframes heroFloat{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-10px);
+}
+}
+
+#daysTogether,
+#hoursTogether,
+#minutesTogether{
+
+animation:pulseGlow 2s infinite;
+
+}
+
+@keyframes pulseGlow{
+
+0%,100%{
+text-shadow:none;
+}
+
+
+
+50%{
+text-shadow:
+0 0 15px white,
+0 0 25px white;
+}
+
+}
+
+.fallingHeart{
+position:fixed;
+font-size:2rem;
+pointer-events:none;
+animation:fallHeart 6s linear forwards;
+}
+
+@keyframes fallHeart{
+
+from{
+transform:translateY(-100px);
+opacity:1;
+}
+
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+
+}
+
+.messageFloat{
+animation:messageFloat 3s ease-in-out infinite;
+}
+
+@keyframes messageFloat{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-8px);
+}
+}
+
+.counterPop{
+animation:counterPop 1.5s infinite;
+}
+
+@keyframes counterPop{
+0%,100%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.05);
+}
+}
+
+.cakeBounce{
+animation:cakeBounce 2s infinite;
+}
+
+@keyframes cakeBounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-12px);
+}
+}
+
+.infinityGlow{
+animation:infinityGlow 2s infinite;
+}
+
+@media(max-width:600px){
+
+h1{
+font-size:2rem !important;
+}
+
+h2{
+font-size:1.4rem;
+}
+
+h3{
+font-size:1.1rem;
+}
+
+.card{
+padding:20px;
+}
+
+.letter{
+font-size:1.15rem;
+max-height:55vh;
+}
+
+.big{
+font-size:3.5rem;
+}
+
+button{
+width:100%;
+margin:8px 0;
+}
+
+}
+
+@keyframes infinityGlow{
+0%,100%{
+text-shadow:none;
+}
+50%{
+text-shadow:
+0 0 20px white,
+0 0 40px white,
+0 0 60px white;
+}
+}
+
+</style>
+</head>
+<body>
+<div id="progressBar"></div>
+<audio id="bgMusic" loop>
+  <source src="birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="loadingScreen">
+  <div class="card secretReveal">
+    <h1>💜</h1>
+    <h2>Loading Brenna's Birthday Universe...</h2>
+    <br>
+    <p id="loadingText">0%</p>
+  </div>
+</div>
+
+<div id="stars"></div>
+
+<div
+id="secretStar"
+onclick="secretStarFound()"
+style="
+position:fixed;
+top:15%;
+right:5%;
+font-size:1.5rem;
+cursor:pointer;
+z-index:10;
+">
+⭐
+</div>
+<div id="fireworks"></div>
+<button
+id="musicBtn"
+onclick="toggleMusic()"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+z-index:9999;
+border-radius:50%;
+width:60px;
+height:60px;
+font-size:1.4rem;
+">
+🔊
+</button>
+<div class="modal" id="modal">
+<div class="modal-content">
+<h2 id="modalTitle"></h2><br>
+<p id="modalText"></p><br>
+<button onclick="closeModal()">Close</button>
+</div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<div class="card">
+
+<h1 class="heroFloat">
+Happy Birthday Brenna 💜
+</h1>
+
+<br>
+
+<h2>⚠️ Security Check ⚠️</h2>
+
+<p>
+Before entering Brenna's Birthday Universe,
+please answer this extremely important question:
+</p>
+
+<br>
+
+<h2>
+Do you love Afzal? 🤨
+</h2>
+
+<br>
+
+<button onclick="loveYes()">
+💜 Yes
+</button>
+
+<button
+id="noBtn"
+onclick="loveNo()"
+onmouseover="moveNoButton()"
+ontouchstart="moveNoButton()">
+😒 No
+</button>
+
+<br><br>
+
+<p id="loveAnswer"></p>
+
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<div class="card">
+<h2 class="messageFloat">
+A Message Awaits 💜
+</h2><br>
+<p>
+I saved something special for the end of this journey.
+
+Keep going, there's one final surprise waiting for you. 💜
+</p><br>
+<button onclick="showPage(3)">Open Memory Book 📖</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<div class="card">
+<h2>Memory Book 📖</h2>
+<div class="grid">
+<div class="memory" onclick="memory(1)">❤️ Memory 1</div>
+<div class="memory" onclick="memory(2)">💜 Memory 2</div>
+<div class="memory" onclick="memory(3)">🌙 Memory 3</div>
+</div>
+<br>
+<button onclick="showPage(4)">Continue</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<div class="card">
+<h2>Relationship Quiz 🎮</h2><br>
+<p>Who confessed first?</p>
+<button onclick="quiz(1)">Afzal</button>
+<button onclick="quiz(0)">Brenna</button>
+<br><br>
+<button onclick="finishQuiz()">Show Score</button>
+<p id="scoreText"></p>
+<br>
+<button onclick="showPage(5)">Gift Room 🎁</button>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+<div class="card">
+<h2>Gift Room 🎁</h2>
+<div class="grid">
+<div class="gift" onclick="gift(1)">🎁 Gift 1</div>
+<div class="gift" onclick="gift(2)">🎁 Gift 2</div>
+<div class="gift" onclick="gift(3)">🎁 Gift 3</div>
+<div class="gift" onclick="gift(4)">🎁 Gift 4</div>
+</div>
+<br>
+<button onclick="showPage(6)">Continue</button>
+</div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+<div class="card">
+<h2>Reasons I Love You ❤️</h2><br>
+<p id="reasonText">Press the heart!</p><br>
+<button onclick="newReason()">❤️</button>
+<br><br>
+<button onclick="showPage(65)">
+Heart Hunt ❤️
+</button>
+</div>
+</div>
+
+<!-- PAGE 6.5 -->
+<div class="page" id="p65">
+<div class="card">
+
+<h2>💜 Heart Hunt Challenge 💜</h2>
+
+<p>
+We first met on January 7.
+Find all 7 hearts hidden around the screen.
+Each one reveals a little message.
+</p>
+
+<br>
+
+<p id="heartCounter">
+Found: 0 / 7 ❤️
+</p>
+
+<div id="huntArea"
+style="
+position:relative;
+height:700px;
+margin-top:20px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+overflow:hidden;
+">
+
+<div class="hiddenHeart" onclick="collectHeart(this,'The day we met ❤️')">❤️</div>
+
+<div class="hiddenHeart" onclick="collectHeart(this,'The first message 💬')">❤️</div>
+
+<div class="hiddenHeart" onclick="collectHeart(this,'Our first laugh 😂')">❤️</div>
+
+<div class="hiddenHeart" onclick="collectHeart(this,'The confession 💜')">❤️</div>
+
+<div class="hiddenHeart" onclick="collectHeart(this,'One of my favorite memories ❤️')">❤️</div>
+
+<div class="hiddenHeart" onclick="collectHeart(this,'Distance means nothing 🌎')">❤️</div>
+
+<div class="hiddenHeart" onclick="collectHeart(this,'January 7 changed everything ❤️')">❤️</div>
+
+</div>
+
+<br>
+
+<p id="heartMessage"></p>
+
+<br>
+
+<button id="heartNextBtn"
+onclick="showPage(7)"
+style="display:none">
+Continue ❤️
+</button>
+
+</div>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="p7">
+<div class="card">
+<h2>Distance Doesn't Matter 💜</h2><br>
+<h3>🇮🇳 Afzal ➜ 💜 ➜ 🇵🇭 Brenna</h3><br>
+<p>Different countries. One heart.</p>
+
+<br>
+
+<h3>❤️ Together Since Feb 11</h3>
+
+<p id="daysTogether" class="counterPop">❤️ Calculating...</p>
+<p id="hoursTogether" class="counterPop">⏰ Calculating...</p>
+<p id="minutesTogether" class="counterPop">💜 Calculating...</p><br>
+<button onclick="startLoveMeter()">
+💜 Love Meter
+</button>
+</div>
+</div>
+<!-- PAGE 7.5 -->
+<div class="page" id="p75">
+<div class="card">
+
+<h2>💜 Love Meter</h2>
+
+<br>
+
+<p>Calculating Afzal's love for Brenna...</p>
+
+<br>
+
+<h1 id="loveMeter">0%</h1>
+
+<br>
+
+<p>Error: Number too large to calculate ♾️</p>
+
+<br>
+
+<button onclick="showPage(8)">
+Continue ❤️
+</button>
+
+</div>
+</div>
+<!-- PAGE 8 -->
+<div class="page" id="p8">
+<div class="card">
+<div class="big cakeBounce">🎂</div>
+<h2>Happy Birthday Brenna 💜</h2><br>
+<p>Thank you for these amazing 5 months.</p>
+<p>I choose you every day, no matter the distance.</p>
+<br>
+<button onclick="fireworks()">Launch Fireworks 🎆</button>
+
+<br><br>
+
+<button onclick="showPage(85)">
+💜 My Promises
+</button>
+
+<br><br>
+
+<h3>Love, Afzal ❤️</h3>
+<br><br>
+
+</div>
+</div>
+<!-- PAGE 8.5 -->
+<div class="page" id="p85">
+<div class="card">
+
+<h2>💜 My Promises To You</h2>
+
+<br>
+
+<div class="gift">
+I promise to always listen to your random yapping.
+</div>
+
+<br>
+
+<div class="gift">
+I promise to choose you every day.
+</div>
+
+<br>
+
+<div class="gift">
+I promise to make more memories with you.
+</div>
+
+<br>
+
+<div class="gift">
+I promise to always support your dreams.
+</div>
+
+<br>
+
+<button onclick="showPage(87)">
+Continue ❤️
+</button>
+
+</div>
+</div>
+<!-- PAGE 8.7 -->
+<div class="page" id="p87">
+<div class="card">
+
+<h2>🌎 If I Were There...</h2>
+
+<br>
+
+<p>🎂 We'd get your favorite cake and celebrate together.</p>
+
+<br>
+
+<p>📸 We'd take birthday pictures and make fun memories.</p>
+
+<br>
+
+<p>🎬 We'd watch a movie together and probably argue about what to watch.</p>
+
+<br>
+
+<p>🍔 We'd go out and get your favorite food.</p>
+
+<br>
+
+<p>❤️ And most importantly, I'd spend the whole day reminding you how much you mean to me.</p>
+
+<br>
+
+<button onclick="showPage(9)">
+💌 Read My Letter
+</button>
+
+</div>
+</div>
+<!-- PAGE 9 -->
+<div class="page" id="p9">
+<div class="card">
+
+<h2 class="fadeIn">💌 A Letter For You</h2>
+
+<br>
+
+<div class="letter">
+<span id="typedLetter"></span>
+<span class="typingCursor" id="cursor"></span>
+</div>
+
+<br><br>
+
+<button
+id="nextDoorBtn"
+onclick="showPage(10)"
+style="display:none">
+🚪 One Last Door
+</button>
+
+
+</div>
+</div>
+<!-- PAGE 10 -->
+<div class="page" id="p10">
+<div class="card">
+
+<h1 class="heroFloat" style="font-size:6rem">
+🌌
+</h1>
+
+<h2>The End Of This Journey...</h2>
+
+<br>
+
+<p style="line-height:1.9;font-size:1.2rem">
+
+You started this journey by pressing a button.
+
+<br><br>
+
+You opened memories.
+
+<br>
+
+You opened gifts.
+
+<br>
+
+You discovered promises.
+
+<br>
+
+You saw what I'd do if I were there.
+
+<br>
+
+You read every word I wanted to tell you.
+
+<br><br>
+
+And now you've reached the end.
+
+<br><br>
+
+But here's the funny thing...
+
+<br><br>
+
+This isn't really the end.
+
+<br><br>
+
+It's just another memory we're creating together.
+
+<br><br>
+
+One day we'll look back at this and laugh about how a random Roblox guy made an entire website for your birthday.
+
+💀❤️
+
+</p>
+
+<br>
+
+<h2>Happy Birthday Brenna 💜</h2>
+
+<br>
+
+<p>
+Thank you for being my favorite person.
+</p>
+
+<br>
+
+<button onclick="showPage(11)">
+⭐ One Last Secret
+</button>
+
+</div>
+</div>
+
+<!-- PAGE 11 -->
+<div class="page" id="p11">
+<div class="card secretReveal">
+
+
+<h1 class="infinityGlow" style="font-size:7rem">
+♾️
+</h1>
+
+<h2>Secret Ending</h2>
+
+<br>
+
+<p style="line-height:2;font-size:1.15rem">
+
+If you're reading this...
+
+it means you finished everything.
+
+<br><br>
+
+Every memory.
+
+<br>
+
+Every gift.
+
+<br>
+
+Every surprise.
+
+<br>
+
+Every page.
+
+<br><br>
+
+So now I want to tell you something that wasn't anywhere else in this website.
+
+<br><br>
+
+Thank you.
+
+<br><br>
+
+Thank you for choosing me.
+
+<br>
+
+Thank you for staying.
+
+<br>
+
+Thank you for making my days better.
+
+<br>
+
+Thank you for every laugh.
+
+<br>
+
+Thank you for every late-night conversation.
+
+<br>
+
+Thank you for being you.
+
+<br><br>
+
+I don't know exactly what the future looks like.
+
+But I know one thing.
+
+<br><br>
+
+No matter where life takes us...
+
+<br><br>
+
+I'd still choose you.
+
+Again.
+
+And again.
+
+And again.
+
+♾️❤️
+
+<br><br>
+
+And if you ever forget how much I love you...
+
+come back to this website.
+
+I'll still be here.
+
+</p>
+
+<br>
+
+<p style="font-size:1.2rem">
+💜 End of website.
+
+Beginning of more memories.
+💜
+</p>
+
+<br>
+
+<h2>Happy Birthday, Dummy 💀</h2>
+
+<br>
+ 
+<br><br>
+
+<p style="opacity:.7">
+July 17, 2026
+<br>
+A little universe made for my girl 💀 
+</p>
+<p>
+Forever yours,
+
+<br><br>
+
+Afzal ❤️
+
+<br><br>
+
+🌌 This universe will now remain here forever.
+</p>
+
+<br><br>
+
+<button onclick="showPage(12)">
+💜 Finish
+</button>
+
+</div>
+</div>
+
+<!-- PAGE 12 -->
+<div class="page" id="p12">
+<div class="card">
+
+<h1 style="font-size:6rem">🌌</h1>
+
+<h2>End of Website</h2>
+
+<br>
+
+<p>
+Thank you for visiting this little universe.
+</p>
+
+<br>
+
+<p style="opacity:.7">
+You can close the page now.
+</p>
+
+<br><br>
+
+<button onclick="showPage(13)">
+Close Website
+</button>
+
+</div>
+</div>
+ 
+<!-- PAGE 13 -->
+<div class="page" id="p13">
+<div class="card">
+
+<h1 style="font-size:7rem">💜</h1>
+
+<h2>Wait...</h2>
+
+<br>
+
+<p style="line-height:2;font-size:1.15rem">
+
+Before you go...
+
+there's one last thing.
+
+<br><br>
+
+Out of every person in the world...
+
+somehow our paths crossed.
+
+<br><br>
+
+A random Roblox game.
+
+A random message.
+
+A random day.
+
+<br><br>
+
+And yet...
+
+you became one of the most important people in my life.
+
+<br><br>
+
+So if there is one thing I want you to remember after leaving this website...
+
+it's this:
+
+<br><br>
+
+<span style="font-size:1.5rem;display:block">
+Brenna...
+</span>
+
+You are loved.
+
+You are appreciated.
+
+And you mean more to me than words can explain.
+
+<br><br>
+
+No website could ever fully show that.
+
+But I tried.
+
+💜
+
+</p>
+
+<br>
+
+<h2>Happy Birthday Brenna</h2>
+
+<br>
+
+<p style="font-size:1.3rem">
+⭐ In every universe, I'd still choose you.
+</p>
+
+<br><br>
+
+
+
+</div>
+</div>
+
+<script>
+
+function playMusic(){
+
+const music = document.getElementById("bgMusic");
+
+music.volume = 0;
+
+music.play().catch(err=>{
+console.log(err);
+});
+
+let fade=setInterval(()=>{
+
+if(music.volume < 0.4){
+
+music.volume += 0.02;
+
+}else{
+
+clearInterval(fade);
+
+}
+
+},100);
+
+}
+
+function startJourney(){
+
+playMusic();
+
+showPage(2);
+
+}
+
+function loveYes(){
+
+document.getElementById("loveAnswer").innerHTML =
+"Correct answer detected. Access granted 💜";
+
+setTimeout(()=>{
+startJourney();
+},1500);
+
+}
+
+function loveNo(){
+
+const messages = [
+"❌ Wrong answer. Please try again. 💀",
+"🚨 Liar detected. Retrying required.",
+"💔 Birthday Universe rejected your answer.",
+"❌ Access denied. Love level too low.",
+"😒 Nice try dummy.",
+"🚫 Incorrect. Please update feelings and retry.",
+"💀 The universe disagrees with you."
+];
+
+document.getElementById("loveAnswer").innerHTML =
+messages[Math.floor(Math.random() * messages.length)];
+
+moveNoButton();
+
+}
+
+let noButtonSize = 1;
+
+function moveNoButton(){
+
+const btn = document.getElementById("noBtn");
+
+const maxX = window.innerWidth - 150;
+const maxY = window.innerHeight - 100;
+
+btn.style.position = "fixed";
+
+btn.style.left =
+Math.random() * maxX + "px";
+
+btn.style.top =
+Math.random() * maxY + "px";
+
+}
+
+let load = 0;
+
+let loading=setInterval(()=>{
+
+load+=5;
+
+document.getElementById("loadingText").innerText=
+load+"%";
+
+if(load>=100){
+
+clearInterval(loading);
+
+document.getElementById("loadingScreen").style.display="none";
+
+}
+
+},100);
+for(let i=0;i<300;i++){
+ let s=document.createElement('div');
+ s.className='star';
+ let z=Math.random()*3+1;
+ s.style.width=z+'px';
+ s.style.height=z+'px';
+ s.style.left=Math.random()*100+'vw';
+ s.style.top=Math.random()*100+'vh';
+ document.getElementById('stars').appendChild(s);
+}
+
+function showPage(n){
+
+document.querySelectorAll('.page')
+.forEach(p=>p.classList.remove('active'));
+
+const page = document.getElementById('p'+n);
+
+if(!page) return;
+
+page.classList.add('active');
+const totalPages = 17;
+
+const pageOrder = [
+1,2,3,4,5,6,65,7,75,8,85,87,9,10,11,12,13
+];
+
+const index = pageOrder.indexOf(n)+1;
+
+document.getElementById("progressBar").style.width =
+(index/totalPages)*100 + "%";
+
+
+document.body.scrollTop = 0;
+document.documentElement.scrollTop = 0;
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+if(n===65){
+
+setTimeout(()=>{
+scatterHearts();
+},100);
+
+}
+
+if(n===9){
+startTypingLetter();
+}
+
+if(n===11){
+fireworks();
+}
+
+if(n===13){
+heartRain();
+}
+
+} // <-- ADD THIS BRACE
+
+function openModal(title,text){
+ document.getElementById('modalTitle').innerText=title;
+ document.getElementById('modalText').innerText=text;
+ document.getElementById('modal').style.display='flex';
+}
+function closeModal(){
+ document.getElementById('modal').style.display='none';
+}
+
+function secretStarFound(){
+
+openModal(
+"⭐ Secret Found!",
+"You found the hidden star. I love you dummy 💜"
+);
+
+document.getElementById("secretStar").style.display="none";
+
+}
+
+function memory(n){
+ const m=[
+ '',
+ 'The first day we met on Roblox without knowing how important you would become to me.',
+ 'The day I confessed to you.',
+ 'Honestly, every day talking to you becomes a special memory.'
+ ];
+ openModal("Memory "+n,m[n]);
+}
+
+function gift(n){
+ const g=[
+ '',
+ 'Congratulations! You unlocked one free hug. Redeemable when we finally meet.',
+ 'This entire birthday website made just for you.',
+ ' My promise to keep choosing you every day.',
+ 'Lifetime subscription to my love, affection, and annoying messages.'
+ ];
+ openModal("Gift "+n,g[n]);
+}
+
+let score=0;
+let answered=false;
+function quiz(v){
+
+if(answered) return;
+
+answered = true;
+
+score += v;
+
+}
+function finishQuiz(){
+ document.getElementById('scoreText').innerText="Score: "+score+"/1 💜";
+}
+
+const reasons=[
+"Your eyes",
+"Your personality",
+"How caring you are",
+"How special you make me feel",
+"How you always choose me",
+"Because you're pretty, dummy 😂",
+"beacause you make ordinary days better",
+"loving you feels easy",
+"because life feels better with you in it",
+"you make me feel loved",
+"because i trust you",
+"because you're my favourite person ever",
+"because you're you",
+"because i wouldn't have made all this for just anyone",
+];
+function newReason(){
+ document.getElementById('reasonText').innerText=
+ reasons[Math.floor(Math.random()*reasons.length)];
+}
+
+let meter = null;
+
+
+function startLoveMeter(){
+
+
+
+showPage(75);
+
+let value=0;
+
+clearInterval(meter);
+
+meter=setInterval(()=>{
+
+value+=Math.floor(Math.random()*1000000);
+
+document.getElementById("loveMeter").innerText=
+value.toLocaleString()+"%";
+
+if(value>999999999){
+
+document.getElementById("loveMeter").innerHTML=
+"♾️ INFINITE ♾️";
+
+clearInterval(meter);
+
+}
+
+},50);
+
+}
+
+function fireworks(){
+ for(let i=0;i<120;i++){
+  let f=document.createElement('div');
+  f.className='fire';
+  f.innerHTML=['✨','🎆','💜','🎉'][Math.floor(Math.random()*4)];
+  f.style.left=Math.random()*100+'vw';
+  f.style.top=Math.random()*100+'vh';
+  document.getElementById('fireworks').appendChild(f);
+  setTimeout(()=>f.remove(),1500);
+ }
+}
+
+let heartsFound = 0;
+
+function collectHeart(el,message){
+
+el.style.display="none";
+
+heartsFound++;
+
+document.getElementById("heartCounter").innerText =
+"Found: " + heartsFound + " / 7 ❤️";
+
+document.getElementById("heartMessage").innerText =
+message;
+
+if(heartsFound===7){
+
+document.getElementById("heartMessage").innerHTML=
+"💜 You found all 7 hearts. Just like January 7, this was where everything started. 💜";
+
+document.getElementById("heartNextBtn").style.display=
+"inline-block";
+
+}
+
+}
+
+function scatterHearts(){
+
+const hearts = document.querySelectorAll(".hiddenHeart");
+const positions = [];
+
+hearts.forEach((heart)=>{
+
+let x, y;
+let valid = false;
+
+while(!valid){
+
+x = 5 + Math.random() * 85;
+y = 5 + Math.random() * 85;
+
+valid = true;
+
+for(const pos of positions){
+
+const dx = x - pos.x;
+const dy = y - pos.y;
+
+if(Math.sqrt(dx*dx + dy*dy) < 18){
+valid = false;
+break;
+}
+
+}
+
+}
+
+positions.push({x,y});
+
+heart.style.left = x + "%";
+heart.style.top = y + "%";
+
+});
+
+}
+
+let heartRainStarted = false;
+
+function heartRain(){
+
+if(heartRainStarted) return;
+
+heartRainStarted = true;
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+
+h.className="fallingHeart";
+
+h.innerHTML="💜";
+
+h.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},6000);
+
+},300);
+
+}
+
+function createFloatingEmoji(){
+
+
+
+const emojis = [
+"💜",
+"❤️",
+"⭐",
+"✨",
+"🌙",
+"💫",
+"🌌"
+];
+
+const e = document.createElement("div");
+
+e.className = "floatingEmoji";
+
+e.innerHTML =
+emojis[Math.floor(Math.random()*emojis.length)];
+
+e.style.left =
+Math.random()*100 + "vw";
+
+e.style.fontSize =
+(1.5 + Math.random()*2) + "rem";
+
+e.style.animationDuration =
+(8 + Math.random()*10) + "s";
+
+document.body.appendChild(e);
+
+setTimeout(()=>{
+e.remove();
+},18000);
+
+}
+
+setInterval(createFloatingEmoji,700);
+
+const startDate = new Date("2026-02-11T00:00:00");
+
+function updateTogetherTime(){
+
+const now = new Date();
+
+const diff = now - startDate;
+
+const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+const hours = Math.floor(diff / (1000 * 60 * 60));
+
+const minutes = Math.floor(diff / (1000 * 60));
+
+document.getElementById("daysTogether").innerText =
+"❤️ " + days.toLocaleString() + " Days Together";
+
+document.getElementById("hoursTogether").innerText =
+"⏰ " + hours.toLocaleString() + " Hours Together";
+
+document.getElementById("minutesTogether").innerText =
+"💜 " + minutes.toLocaleString() + " Minutes Together";
+
+}
+
+updateTogetherTime();
+setInterval(updateTogetherTime,60000);
+
+const letterText = `Dear Brenna,
+
+I know we're far apart right now, but I wanted to create something special for you even if we are far apart because you deserve to feel loved and celebrated today I'm sorry i couldn't do anything much than this i hope you like this but i felt i should atleast do this. Even though there's an ocean between us, you've become one of the most important people in my life.
+
+It's hard to believe that we've already been together for 5 months. From the very beginning, you brought so much happiness into my days. Whether we're talking about something important or just yapping around  every moment with you means a lot to me.
+
+One of my favorite things about you is how fast you've made me feel loved and cared for and i'm forever grateful for that. It's a moment I'll always look back on and smile about. I also love how you're such a dummy hahahaha, because it reminds me of how special our connection is.
+
+There are so many things I love about you. I love your personality, your eyes, and the way you make me happy and make feel chosen everyday and much more. You have a way of making even ordinary days feel better just by being there
+
+Even though long distance can be difficult sometimes, you've shown me that distance doesn't change how much someone can care about another person  No matter how many kilometers separate us, I always feel close to you and choose you everyday no matter what
+
+I hope this birthday brings you happiness, laughter, and all the things you deserve. I wish I could be there with you to celebrate in person, but until that day comes, I hope this little surprise reminds you how much you mean to me.i really wish i could be there with you but i am not able to do that.
+
+I always love you no matter what the distance is i will always choose you again and again i don't want anyone else other than you 
+
+Thank you for being part of my life. Thank you for the memories we've made, the laughs we've shared, and the love you've given me over these past months.
+
+you'll always be my favourite person in the world i loveeeeeee youuuuuuuuuu sooooooo muchhhhhhh alwaysssssss
+Happy Birthday, dummy 💀
+
+I can't wait to make more memories with you and see what the future has in store for us.
+
+P.S. Thank you for saying yes to a random guy from Roblox u dummyyy hahahaha 💀
+
+With all my love,
+
+Afzal
+
+⭐ In every universe, I'd still choose you.`;
+
+let letterStarted = false;
+
+function startTypingLetter(){
+
+if(letterStarted) return;
+
+letterStarted = true;
+
+const box =
+document.getElementById("typedLetter");
+
+let i = 0;
+
+function type(){
+
+if(i < letterText.length){
+
+box.textContent += letterText.charAt(i);
+
+document.querySelector(".letter").scrollTop =
+document.querySelector(".letter").scrollHeight;
+
+i++;
+
+let speed = 3 + Math.random()*10;
+
+if(
+letterText.charAt(i)==="." ||
+letterText.charAt(i)==="!" ||
+letterText.charAt(i)==="?"
+){
+speed += 200;
+}
+
+if(letterText.charAt(i)==="\n"){
+speed += 300;
+}
+
+setTimeout(type,speed);
+
+}else{
+
+document.getElementById("cursor").style.display =
+"none";
+
+document.getElementById("nextDoorBtn").style.display =
+"inline-block";
+
+}
+
+}
+
+type();
+
+}
+
+
+
+</script>
+</body>
+</html>
